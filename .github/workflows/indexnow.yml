@@ -1,0 +1,38 @@
+name: IndexNow
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit public sitemap URLs
+        env:
+          INDEXNOW_KEY: hsmwk2026indexnow8f4c71b3a92d6e50
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, xml.etree.ElementTree as ET, time
+          host = 'hsmwk.kr'
+          base = 'https://' + host
+          key = os.environ['INDEXNOW_KEY']
+          for attempt in range(6):
+              try:
+                  assert urllib.request.urlopen(base+'/'+key+'.txt', timeout=30).read().decode().strip() == key
+                  root = ET.fromstring(urllib.request.urlopen(base+'/sitemap.xml', timeout=30).read())
+                  break
+              except Exception:
+                  if attempt == 5: raise
+                  time.sleep(30)
+          urls = sorted({e.text.strip() for e in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text and e.text.startswith(base+'/')})
+          assert urls and len(urls) <= 10000
+          payload = json.dumps(dict(host=host,key=key,keyLocation=base+'/'+key+'.txt',urlList=urls)).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow',data=payload,headers={'Content-Type':'application/json; charset=utf-8'},method='POST')
+          with urllib.request.urlopen(req,timeout=60) as response:
+              print('IndexNow HTTP',response.status,'URLs:',len(urls))
+          PY
