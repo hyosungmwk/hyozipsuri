@@ -127,7 +127,7 @@ window.HyoRemote = (function () {
       method: "PUT",
       headers: { ...ghHeaders(), "Content-Type": "application/json" },
       body: JSON.stringify({
-        message: message || "효성집수리 홈페이지 수정",
+        message: message || "효성밀워키 집수리 홈페이지 수정",
         content: bytesToB64(bytes),
         branch,
         sha,
@@ -234,7 +234,7 @@ window.HyoRemote = (function () {
     const prepared = await prepareImage(file);
     const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${prepared.ext || ".jpg"}`;
     const rel = `uploads/${name}`;
-    await githubPut(rel, prepared.bytes, "효성집수리 사진 추가");
+    await githubPut(rel, prepared.bytes, "효성밀워키 집수리 사진 추가");
     return rel;
   }
 
@@ -300,7 +300,7 @@ window.HyoRemote = (function () {
         };
         if (!item.title) throw new Error("제목을 입력해 주세요.");
         site.notices.unshift(item);
-        await saveSite(site, "효성집수리 글 저장");
+        await saveSite(site, "효성밀워키 집수리 글 저장");
         return { ...item, github: { ok: true, siteUrl: SITE_URL } };
       }
       if (method === "PUT" && id) {
@@ -311,14 +311,14 @@ window.HyoRemote = (function () {
         item.date = String(formValue(body, "date") ?? item.date);
         item.pinned = parsePinned(formValue(body, "pinned"));
         if (!item.title) throw new Error("제목을 입력해 주세요.");
-        await saveSite(site, "효성집수리 글 수정");
+        await saveSite(site, "효성밀워키 집수리 글 수정");
         return { ...item, github: { ok: true, siteUrl: SITE_URL } };
       }
       if (method === "DELETE" && id) {
         const before = site.notices.length;
         site.notices = site.notices.filter((n) => n.id !== id);
         if (site.notices.length === before) throw new Error("공지를 찾을 수 없습니다.");
-        await saveSite(site, "효성집수리 글 삭제");
+        await saveSite(site, "효성밀워키 집수리 글 삭제");
         return { ok: true, github: { ok: true, siteUrl: SITE_URL } };
       }
     }
@@ -344,7 +344,7 @@ window.HyoRemote = (function () {
           blogCta: formValue(body, "blogCta") == null ? next.settings.blogCta || "" : String(formValue(body, "blogCta") || "").trim(),
         };
         if (photoUrl) next.settings.photo = photoUrl;
-      }, "효성집수리 명함 수정");
+      }, "효성밀워키 집수리 명함 수정");
       return { ...site.settings, github: { ok: true, siteUrl: SITE_URL } };
     }
 
@@ -371,7 +371,7 @@ window.HyoRemote = (function () {
             if (site.works.length >= 8) break;
             if (!site.works.some((work) => work.src === item.src)) site.works.push(item);
           }
-        }, "효성집수리 시공 사진 추가");
+        }, "효성밀워키 집수리 시공 사진 추가");
         return { items, github: { ok: true, siteUrl: SITE_URL } };
       }
       if (method === "DELETE" && id) {
@@ -380,7 +380,7 @@ window.HyoRemote = (function () {
           const before = site.works.length;
           site.works = site.works.filter((item) => item.id !== id);
           if (site.works.length === before) throw new Error("사진을 찾을 수 없습니다.");
-        }, "효성집수리 시공 사진 삭제");
+        }, "효성밀워키 집수리 시공 사진 삭제");
         return { ok: true, github: { ok: true, siteUrl: SITE_URL } };
       }
     }
