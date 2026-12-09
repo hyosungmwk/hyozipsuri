@@ -115,7 +115,7 @@ function applyCard(settings) {
   img.src = photo;
   img.alt = settings.ownerName || settings.companyName;
   document.getElementById("callBtn").href = telHref(settings.phone);
-  document.getElementById("smsBtn").href = smsHref(settings.phone);
+  document.getElementById("smsBtn").href = "/quote.html";
 }
 
 let worksIndex = 0;
