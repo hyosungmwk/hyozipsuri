@@ -60,7 +60,7 @@ window.HyoVisit = (function () {
 
   function setOwner(on) {
     localStorage.setItem(OWNER_KEY, on ? "1" : "0");
-    document.cookie = `hyo_owner=${on ? "1" : "0"}; max-age=${on ? 63072000 : 0}; path=${cookiePath()}; SameSite=Lax`;
+    document.cookie = `hyo_owner=${on ? "1" : "0"}; max-age=${on ? 63072000 : 0}; path=/; Secure; SameSite=Lax`;
   }
 
   function visitorId() {
@@ -222,6 +222,15 @@ window.HyoVisit = (function () {
     };
   }
 
+  if (location.pathname === "/owner-device.html") {
+    document.addEventListener("DOMContentLoaded", () => {
+      const status = document.getElementById("owner-status");
+      const refresh = () => { status.textContent = isOwner() ? "이 브라우저는 방문 집계에서 제외됩니다." : "이 브라우저는 방문 집계에 포함됩니다."; };
+      document.getElementById("exclude").onclick = () => { setOwner(true); refresh(); };
+      document.getElementById("include").onclick = () => { setOwner(false); refresh(); };
+      refresh();
+    });
+  }
   return {
     PATHS,
     ping,
