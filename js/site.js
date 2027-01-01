@@ -76,28 +76,7 @@ function renderNotices(notices) {
     .join("");
 }
 
-function mobileBlogUrl(url) {
-  const raw = String(url || "https://m.blog.naver.com/tmfhomerepair").trim();
-  try {
-    const parsed = new URL(raw);
-    if (parsed.hostname === "blog.naver.com" || parsed.hostname === "m.blog.naver.com") {
-      parsed.hostname = "m.blog.naver.com";
-      return parsed.toString();
-    }
-  } catch (_err) {}
-  return raw;
-}
-
-function displayBlogCta(raw) {
-  const cta = String(raw || "").trim();
-  if (!cta || cta === "시공 이미지를 보고 싶으시다면?" || cta === "시공 사진이 보고 싶다면?") {
-    return "더 많은 시공 사진이 보고 싶다면?";
-  }
-  return cta;
-}
-
 function applyCard(settings) {
-  document.title = `${settings.companyName} · ${settings.ownerName || ""}`.trim();
   document.getElementById("brandName").textContent = settings.companyName;
   document.getElementById("cardHeadline").textContent = settings.cardHeadline || "";
   document.getElementById("cardCompany").textContent = settings.companyName;
@@ -107,9 +86,6 @@ function applyCard(settings) {
   document.getElementById("cardPhone").textContent = settings.phone || "";
   document.getElementById("cardArea").textContent = settings.area || "";
   document.getElementById("cardIntro").textContent = settings.cardIntro || "";
-  document.getElementById("blogCta").textContent = displayBlogCta(settings.blogCta);
-  const blogBtn = document.getElementById("blogBtn");
-  blogBtn.href = mobileBlogUrl(settings.blogUrl || "https://m.blog.naver.com/tmfhomerepair");
   const photo = assetUrl(settings.photo || "images/character-face.jpg");
   const img = document.getElementById("cardPhoto");
   img.src = photo;
